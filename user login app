@@ -1,0 +1,144 @@
+@app.route("/resume", methods=["POST"])
+def resume() :
+    fullname = request.form["fullname"]
+    address = request.form["address"]
+    email = request.form["email"]
+    mobile = request.form["mobile"]
+    skills = request.form["skills"]
+
+    image =  request.files["image"]
+    image_path = "static/" + image.filename
+    image.save(image_path)
+
+    return render_template ("resume.html", fullname=fullname, address=address, email=email, mobile=mobile, skills=skills)
+
+@app.route ("/logout")
+def logout():
+    session.clear() # Clear session info
+    return redirect(url_for("login"))
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+
+<!DOCTYPE html>
+<html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title> Your Resume </title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef1f3;
+            text-align: center;
+        }
+
+        .resume-box {
+            width: 500px;
+            margin: 40px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        
+        img {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class = "resume-box">
+        <img srs="{{image_path}} " alt ="Profile Photo">
+        <h2> {{fullname }} </h2>
+
+        <p><strong> Address:</strong> {{ address }}</p>
+        <p><strong> Email:</strong> {{ email }}</p>
+        <p><strong> Mobile:</strong> {{ mobile }}</p>
+        <p><strong> Skills:</strong> {{ skills }}</p>
+    </div>
+
+</body>
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title> Logged Out</title>
+    <style>
+        /* Center the content vertically and horizontally */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    flex-direction: column;
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    color: #333 ;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Login link */
+a {
+    padding: 10px 20px ;
+    background-color: #007BFF;
+    color : white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+
+}
+
+a:hover {
+    background-color: #0056b3;
+}
+    </style>
+</head>
+
+<body>
+    <h1> You have been logged out</h1>
+    <a href ="{{ url_for ('login') }}"> Login Again </a>
+</body>
+
+<html>
+
